@@ -114,6 +114,21 @@ ipd form list                     # action → kind → path
 
 Each action’s `ui/<action>/WIRE.md` shows how to attach that form in Go / Node / Python.
 
+Worked sample: build a local `plugv1` with two actions — `echo` as Vue
+(`ipd form init --kind vue`, then `ipd form build`, wired with `formkit` +
+`MustRendererFS`) and `ping` as JSON Forms (`ui/ping/schema.json` +
+`ui-schema.json` on `FormBuilder`). Recreate it with:
+
+```bash
+ipd init --sdk go --name plugv1 --action echo --action ping -y
+cd plugv1 && go mod tidy
+ipd form init --kind vue --action echo -y
+npm install && ipd form build
+ipd form init --kind jsonforms --action ping -y
+# then wire each form on its action (see each ui/<action>/WIRE.md)
+ipd run
+```
+
 ## Commands
 
 | Command | Purpose |
