@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Inflowenger/plugin-dev-cli/internal/cliplugin"
-	"github.com/Inflowenger/plugin-dev-cli/internal/config"
-	"github.com/Inflowenger/plugin-dev-cli/internal/manifest"
-	"github.com/Inflowenger/plugin-dev-cli/internal/process"
+	"github.com/FloMorphic/plugin-dev-cli/internal/cliplugin"
+	"github.com/FloMorphic/plugin-dev-cli/internal/config"
+	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/process"
 	"github.com/spf13/cobra"
 )
 

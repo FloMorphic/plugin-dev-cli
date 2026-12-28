@@ -12,13 +12,13 @@ Register a plugin with FloMorphic, get a `.env.inflow`, and either:
 One-liner (Linux / macOS — downloads the matching binary from the latest GitHub Release):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Inflowenger/plugin-dev-cli/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/FloMorphic/plugin-dev-cli/main/scripts/install.sh | bash
 ```
 
 Pin a version, or choose the install directory:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Inflowenger/plugin-dev-cli/main/scripts/install.sh \
+curl -fsSL https://raw.githubusercontent.com/FloMorphic/plugin-dev-cli/main/scripts/install.sh \
   | VERSION=v0.1.0 INSTALL_DIR=$HOME/bin bash
 ```
 
@@ -27,7 +27,7 @@ Direct download (no script):
 ```bash
 # linux amd64 example — see Releases for all platforms
 curl -fsSL -o ipd \
-  https://github.com/Inflowenger/plugin-dev-cli/releases/latest/download/ipd-linux-amd64
+  https://github.com/FloMorphic/plugin-dev-cli/releases/latest/download/ipd-linux-amd64
 chmod +x ipd && sudo mv ipd /usr/local/bin/
 ```
 

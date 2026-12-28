@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/Inflowenger/plugin-dev-cli/internal/cmd"
+	"github.com/FloMorphic/plugin-dev-cli/internal/cmd"
 )
 
 func main() {

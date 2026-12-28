@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Install ipd from the latest (or tagged) GitHub Release.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Inflowenger/plugin-dev-cli/main/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/FloMorphic/plugin-dev-cli/main/scripts/install.sh | bash
 #
 # Optional:
 #   VERSION=v0.1.0 bash install.sh     # pin a release tag
 #   INSTALL_DIR=$HOME/bin bash install.sh
-#   REPO=Inflowenger/plugin-dev-cli bash install.sh
+#   REPO=FloMorphic/plugin-dev-cli bash install.sh
 
 set -euo pipefail
 
-REPO="${REPO:-Inflowenger/plugin-dev-cli}"
+REPO="${REPO:-FloMorphic/plugin-dev-cli}"
 APP="${APP:-ipd}"
 VERSION="${VERSION:-latest}"
 INSTALL_DIR="${INSTALL_DIR:-}"

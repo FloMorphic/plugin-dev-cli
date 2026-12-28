@@ -3,9 +3,9 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/Inflowenger/plugin-dev-cli/internal/formui"
-	"github.com/Inflowenger/plugin-dev-cli/internal/manifest"
-	"github.com/Inflowenger/plugin-dev-cli/internal/prompt"
+	"github.com/FloMorphic/plugin-dev-cli/internal/formui"
+	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/prompt"
 	"github.com/spf13/cobra"
 )
 

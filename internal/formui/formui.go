@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Inflowenger/plugin-dev-cli/internal/manifest"
-	"github.com/Inflowenger/plugin-dev-cli/internal/scaffold"
+	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/scaffold"
 )
 
 const DefaultUIDir = "ui"

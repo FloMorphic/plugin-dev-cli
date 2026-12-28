@@ -1,9 +1,9 @@
 APP      := ipd
-MODULE   := github.com/Inflowenger/plugin-dev-cli
+MODULE   := github.com/FloMorphic/plugin-dev-cli
 CMD      := ./cmd/ipd
 DIST     := dist
 VERSION  ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
-LDFLAGS  := -s -w -X github.com/Inflowenger/plugin-dev-cli/internal/cmd.Version=$(VERSION)
+LDFLAGS  := -s -w -X github.com/FloMorphic/plugin-dev-cli/internal/cmd.Version=$(VERSION)
 
 .PHONY: build install tidy test release clean
 

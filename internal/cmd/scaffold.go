@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Inflowenger/plugin-dev-cli/internal/manifest"
-	"github.com/Inflowenger/plugin-dev-cli/internal/scaffold"
+	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/scaffold"
 	"github.com/spf13/cobra"
 )
 

@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"github.com/Inflowenger/plugin-dev-cli/internal/process"
+	"github.com/FloMorphic/plugin-dev-cli/internal/process"
 	"github.com/spf13/cobra"
 )
 

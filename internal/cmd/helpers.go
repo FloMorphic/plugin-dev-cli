@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/Inflowenger/plugin-dev-cli/internal/api"
-	"github.com/Inflowenger/plugin-dev-cli/internal/config"
-	"github.com/Inflowenger/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/api"
+	"github.com/FloMorphic/plugin-dev-cli/internal/config"
+	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
 )
 
 func apiClient() *api.Client {

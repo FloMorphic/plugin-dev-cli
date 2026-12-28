@@ -12,8 +12,8 @@ import (
 	"syscall"
 
 	"github.com/Inflowenger/go-plugin-sdk/sdkv1"
-	"github.com/Inflowenger/plugin-dev-cli/internal/manifest"
-	"github.com/Inflowenger/plugin-dev-cli/internal/prompt"
+	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/prompt"
 )
 
 // Options configures the embedded interactive plugin.

@@ -1,4 +1,4 @@
-module github.com/Inflowenger/plugin-dev-cli
+module github.com/FloMorphic/plugin-dev-cli
 
 go 1.27
 

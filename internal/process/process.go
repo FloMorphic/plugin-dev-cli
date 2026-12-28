@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Inflowenger/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
 )
 
 // StartCommand returns the argv to run a scaffolded plugin in dir.

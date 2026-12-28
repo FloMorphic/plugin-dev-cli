@@ -3,7 +3,7 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/Inflowenger/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
 	"github.com/spf13/cobra"
 )
 
