@@ -1,0 +1,53 @@
+/**
+ * Vanilla guest — compile with: plugin-dev form build
+ * → ui/renderer-vanilla.js
+ */
+import type { GuestContext } from '@inflowenger/plugin-sandbox/guest'
+
+export default function mount(ctx: GuestContext) {
+  const d = ctx.document
+  const data = () => (ctx.data ?? {}) as Record<string, unknown>
+
+  const wrap = d.createElement('div')
+  wrap.className = 'if-vstack'
+
+  const title = d.createElement('p')
+  title.className = 'if-desc'
+  title.textContent = 'Vanilla guest for action {{.Action}} — no framework.'
+  wrap.append(title)
+
+  const field = d.createElement('label')
+  field.className = 'if-control'
+
+  const label = d.createElement('span')
+  label.className = 'if-label'
+  label.textContent = 'Message'
+  field.append(label)
+
+  const input = d.createElement('input')
+  input.className = 'if-input'
+  input.setAttribute('type', 'text')
+  input.setAttribute('value', String(data().message ?? ''))
+  input.addEventListener('input', (event: any) => {
+    ctx.patchData({ message: event?.target?.value ?? '' })
+  })
+  field.append(input)
+  wrap.append(field)
+
+  const echo = d.createElement('pre')
+  echo.className = 'if-code'
+  echo.textContent = JSON.stringify(ctx.data, null, 2)
+  wrap.append(echo)
+
+  const offData = ctx.onData((next) => {
+    echo.textContent = JSON.stringify(next, null, 2)
+    const value = String((next as any)?.message ?? '')
+    if (input.getAttribute('value') !== value) input.setAttribute('value', value)
+  })
+
+  ctx.root.append(wrap)
+
+  return () => {
+    offData()
+  }
+}

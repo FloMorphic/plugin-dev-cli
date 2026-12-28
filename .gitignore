@@ -1,0 +1,6 @@
+bin/
+dist/
+.env.inflow
+.plugin-dev/
+*.exe
+.DS_Store

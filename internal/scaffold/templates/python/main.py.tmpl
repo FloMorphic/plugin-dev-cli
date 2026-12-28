@@ -1,0 +1,43 @@
+"""{{.Name}} — Python plugin scaffolded by plugin-dev."""
+import asyncio
+import json
+
+from inflow_plugin_sdk import Action, Frame, Job, new_plugin, with_dot_env
+
+
+async def main() -> None:
+    p = await new_plugin(with_dot_env(".env.inflow"))
+
+    p.intro_data.name = "{{.IntroName}}"
+    p.intro_data.author = "{{.Author}}"
+    p.intro_data.version = "{{.Version}}"
+
+    async def echo(job: Job) -> None:
+        await job.progress(20, Frame(title="echo", content="working"))
+        echo_body = None
+        try:
+            raw = getattr(job.req, "data", None)
+            if raw:
+                if isinstance(raw, (bytes, bytearray)):
+                    echo_body = json.loads(raw.decode())
+                else:
+                    echo_body = json.loads(str(raw))
+        except Exception:
+            echo_body = None
+        await job.done(
+            {
+                "ok": True,
+                "from": "python",
+                "plugin": "{{.IntroName}}",
+                "echo": echo_body,
+            }
+        )
+
+    p.add_action(Action(method="{{.Action}}", request_handler=echo))
+
+    await p.start()
+    await asyncio.Event().wait()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

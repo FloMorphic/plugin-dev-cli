@@ -1,0 +1,7 @@
+# Plugin form UI (`{{.FormKind}}`)
+
+- `schema.json` — JSON Schema (data contract; always ship this)
+- `ui-schema.json` — JSON Forms UI Schema (may be `{}` for host auto-layout)
+{{if ne .FormKind "jsonforms"}}- Framework sources below → compile with `plugin-dev form build`
+{{end}}
+See `WIRE.md` for how to attach this to your SDK action.

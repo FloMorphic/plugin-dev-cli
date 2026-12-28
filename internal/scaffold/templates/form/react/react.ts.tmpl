@@ -1,0 +1,59 @@
+/**
+ * React guest entry — compile with: plugin-dev form build
+ * → ui/renderer-react.js
+ */
+import './react-environment'
+import { createElement, useEffect, useRef, useState, type ReactElement } from 'react'
+import { createRoot } from 'react-dom/client'
+import type { GuestContext } from '@inflowenger/plugin-sandbox/guest'
+
+type DescribedInputEvent = { target: { value: string } }
+type RemoteElement = {
+  addEventListener(type: string, listener: (event: never) => void): void
+  removeEventListener(type: string, listener: (event: never) => void): void
+}
+
+function Guest({ ctx }: { ctx: GuestContext }): ReactElement {
+  const [message, setMessage] = useState(String((ctx.data as Record<string, unknown>)?.message ?? ''))
+  const input = useRef<RemoteElement | null>(null)
+
+  useEffect(() => ctx.onData((next) => {
+    setMessage(String((next as Record<string, unknown>)?.message ?? ''))
+  }), [ctx])
+
+  useEffect(() => {
+    const el = input.current
+    if (!el) return
+    const update = (event: DescribedInputEvent) => {
+      setMessage(event.target.value)
+      ctx.patchData({ message: event.target.value })
+    }
+    el.addEventListener('input', update as never)
+    return () => el.removeEventListener('input', update as never)
+  }, [ctx])
+
+  return createElement(
+    'div',
+    { className: 'if-vstack' },
+    createElement('p', { className: 'if-desc' }, `React guest for action {{.Action}}`),
+    createElement(
+      'div',
+      { className: 'if-control' },
+      createElement('label', { className: 'if-label', htmlFor: 'message' }, 'Message'),
+      createElement('input', {
+        id: 'message',
+        ref: input,
+        className: 'if-input',
+        type: 'text',
+        value: message,
+        disabled: ctx.readonly,
+      }),
+    ),
+  )
+}
+
+export default function mount(ctx: GuestContext) {
+  const root = createRoot(ctx.root as unknown as Element)
+  root.render(createElement(Guest, { ctx }))
+  return () => root.unmount()
+}

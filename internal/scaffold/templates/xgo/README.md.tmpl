@@ -1,0 +1,23 @@
+# {{.Name}} (XGo plugin)
+
+Scaffolded by `plugin-dev`. Uses `xgosdk` on top of `go-plugin-sdk`.
+
+## Setup
+
+```bash
+plugin-dev register --dir .
+plugin-dev env --dir .
+go mod tidy
+```
+
+Point `go.mod` at a reachable `github.com/Inflowenger/xgo` module (or a local replace).
+
+## Run
+
+```bash
+xgo run .
+# or:
+plugin-dev run --dir .
+```
+
+Sample action: `{{.Action}}`

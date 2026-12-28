@@ -1,0 +1,13 @@
+/**
+ * Vue guest entry — compile with: plugin-dev form build
+ * → ui/renderer-vue.js
+ */
+import { createApp } from 'vue'
+import type { GuestContext } from '@inflowenger/plugin-sandbox/guest'
+import App from './App.vue'
+
+export default function mount(ctx: GuestContext) {
+  const app = createApp(App, { ctx })
+  app.mount(ctx.root as unknown as Element)
+  return () => app.unmount()
+}

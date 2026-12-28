@@ -1,0 +1,43 @@
+// {{.Name}} — Node plugin scaffolded by plugin-dev
+import { newPlugin, withDotEnv, type Job } from "@inflowenger/node-plugin-sdk";
+
+async function main() {
+  const p = await newPlugin(withDotEnv(".env.inflow"));
+
+  p.intro({
+    name: "{{.IntroName}}",
+    author: "{{.Author}}",
+    version: "{{.Version}}",
+  });
+
+  p.addAction({
+    method: "{{.Action}}",
+    title: "{{.Action}}",
+    description: "Sample echo action — returns the request body",
+    requestHandler: async (job: Job) => {
+      await job.progress(20, { title: "echo", content: "working" });
+      let echo: unknown = null;
+      try {
+        if (job.req?.data) {
+          echo = JSON.parse(new TextDecoder().decode(job.req.data));
+        }
+      } catch {
+        echo = null;
+      }
+      await job.done({
+        ok: true,
+        from: "node",
+        plugin: "{{.IntroName}}",
+        echo,
+      });
+    },
+  });
+
+  p.start();
+  await new Promise(() => {});
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

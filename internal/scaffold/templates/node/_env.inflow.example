@@ -1,0 +1,6 @@
+# Filled by `plugin-dev register` / `plugin-dev env`.
+# Never commit .env.inflow — it holds credentials.
+
+PLUGIN_ID=
+INFRA_CRED=
+INFRA_URL=localhost:4222

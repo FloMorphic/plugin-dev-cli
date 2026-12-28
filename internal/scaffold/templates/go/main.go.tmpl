@@ -1,0 +1,46 @@
+package main
+
+import (
+	"encoding/json"
+	"log"
+
+	"github.com/Inflowenger/go-plugin-sdk/sdkv1"
+)
+
+func main() {
+	p, err := sdkv1.NewPlugin(sdkv1.WithDotEnv(".env.inflow"))
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	p.Intro(sdkv1.PluginIntro{
+		Name:    "{{.IntroName}}",
+		Author:  "{{.Author}}",
+		Version: "{{.Version}}",
+	})
+
+	p.AddAction(sdkv1.Action{
+		Method:      "{{.Action}}",
+		Title:       "{{.Action}}",
+		Description: "Sample echo action — returns the request body",
+		Icon:        sdkv1.Icon{Icon: "mdi-code-tags"},
+		RequestHandler: func(job sdkv1.Job) {
+			job.Progress(20, sdkv1.Frame{Title: "echo", Content: "working"})
+			var echo any
+			if len(job.Req.Data) > 0 {
+				_ = json.Unmarshal(job.Req.Data, &echo)
+			}
+			job.Done(map[string]any{
+				"ok":     true,
+				"from":   "go",
+				"plugin": "{{.IntroName}}",
+				"echo":   echo,
+			})
+		},
+	})
+
+	if err := p.Start(); err != nil {
+		log.Fatal(err)
+	}
+	select {}
+}

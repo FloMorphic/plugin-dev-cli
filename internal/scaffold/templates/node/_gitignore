@@ -1,0 +1,4 @@
+.env.inflow
+.plugin-dev/
+node_modules/
+dist/

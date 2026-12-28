@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import { onUnmounted, ref } from 'vue'
+import type { GuestContext } from '@inflowenger/plugin-sandbox/guest'
+
+const props = defineProps<{ ctx: GuestContext }>()
+
+const message = ref(String((props.ctx.data as Record<string, unknown>)?.message ?? ''))
+
+const offData = props.ctx.onData((next) => {
+  message.value = String((next as Record<string, unknown>)?.message ?? '')
+})
+onUnmounted(() => offData())
+
+function updateMessage(event: Event) {
+  const value = (event.target as HTMLInputElement).value
+  message.value = value
+  props.ctx.patchData({ message: value })
+}
+</script>
+
+<template>
+  <div class="if-vstack">
+    <p class="if-desc">Vue guest for action <code>{{.Action}}</code> — edit and rebuild with <code>plugin-dev form build</code>.</p>
+    <div class="if-control">
+      <label class="if-label" for="message">Message</label>
+      <input
+        id="message"
+        class="if-input"
+        type="text"
+        :value="message"
+        :disabled="ctx.readonly"
+        @input="updateMessage"
+      />
+    </div>
+  </div>
+</template>
