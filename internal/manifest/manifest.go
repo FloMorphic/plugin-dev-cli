@@ -9,8 +9,10 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const FileName = ".plugin-dev.yaml"
-const PidDir = ".plugin-dev"
+const FileName = ".ipd.yaml"
+const FileNameLegacy = ".plugin-dev.yaml"
+const PidDir = ".ipd"
+const PidDirLegacy = ".plugin-dev"
 const PidFile = "pid"
 const EnvFile = ".env.inflow"
 
@@ -86,32 +88,45 @@ func Default() Manifest {
 	}
 }
 
-func Path(dir string) string {
+func dirOrDot(dir string) string {
 	if dir == "" {
-		dir = "."
+		return "."
 	}
-	return filepath.Join(dir, FileName)
+	return dir
+}
+
+func Path(dir string) string {
+	return filepath.Join(dirOrDot(dir), FileName)
 }
 
 func EnvPath(dir string) string {
-	if dir == "" {
-		dir = "."
-	}
-	return filepath.Join(dir, EnvFile)
+	return filepath.Join(dirOrDot(dir), EnvFile)
 }
 
 func PidPath(dir string) string {
-	if dir == "" {
-		dir = "."
+	dir = dirOrDot(dir)
+	p := filepath.Join(dir, PidDir, PidFile)
+	if _, err := os.Stat(p); err == nil {
+		return p
 	}
-	return filepath.Join(dir, PidDir, PidFile)
+	legacy := filepath.Join(dir, PidDirLegacy, PidFile)
+	if _, err := os.Stat(legacy); err == nil {
+		return legacy
+	}
+	return p
 }
 
 func Load(dir string) (*Manifest, error) {
 	path := Path(dir)
 	b, err := os.ReadFile(path)
 	if err != nil {
-		return nil, err
+		// Accept projects scaffolded before the ipd rename.
+		legacy := filepath.Join(dirOrDot(dir), FileNameLegacy)
+		b, err = os.ReadFile(legacy)
+		if err != nil {
+			return nil, err
+		}
+		path = legacy
 	}
 	var m Manifest
 	if err := yaml.Unmarshal(b, &m); err != nil {
@@ -169,5 +184,5 @@ func EnsureEnv(dir string) error {
 	} else if !errors.Is(err, os.ErrNotExist) {
 		return err
 	}
-	return fmt.Errorf("%s not found — run plugin-dev register or plugin-dev env first", path)
+	return fmt.Errorf("%s not found — run ipd register or ipd env first", path)
 }

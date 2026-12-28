@@ -20,7 +20,7 @@ var registerCmd = &cobra.Command{
 	Use:   "register",
 	Short: "Register (or update) a plugin and write .env.inflow",
 	Long: `POSTs /extension to FloMorphic, then GETs /extension/id/:id/env and
-writes .env.inflow + updates .plugin-dev.yaml.
+writes .env.inflow + updates .ipd.yaml.
 
 Uses an existing manifest when present; flags override fields.`,
 	RunE: func(cmd *cobra.Command, args []string) error {

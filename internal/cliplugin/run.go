@@ -74,7 +74,7 @@ func Run(opts Options) error {
 
 	fmt.Println()
 	fmt.Println("╔══════════════════════════════════════════════════════════╗")
-	fmt.Println("║  plugin-dev CLI mode — listening for actions             ║")
+	fmt.Println("║  ipd CLI mode — listening for actions             ║")
 	fmt.Println("╚══════════════════════════════════════════════════════════╝")
 	fmt.Printf("  plugin id : %s\n", p.GetPluginId())
 	fmt.Printf("  name      : %s (%s)\n", m.Name, m.Version)

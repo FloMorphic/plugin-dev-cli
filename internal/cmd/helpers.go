@@ -29,7 +29,7 @@ func resolveDir(name string) string {
 func loadManifest(dir string) (*manifest.Manifest, error) {
 	m, err := manifest.Load(dir)
 	if err != nil {
-		return nil, fmt.Errorf("no %s in %s — run plugin-dev init first", manifest.FileName, dir)
+		return nil, fmt.Errorf("no %s in %s — run ipd init first", manifest.FileName, dir)
 	}
 	return m, nil
 }

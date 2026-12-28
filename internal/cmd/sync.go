@@ -18,7 +18,7 @@ and answering @actions over NATS.`,
 			return err
 		}
 		if m.ExtensionID == "" {
-			return fmt.Errorf("no extensionId in manifest — run plugin-dev register first")
+			return fmt.Errorf("no extensionId in manifest — run ipd register first")
 		}
 		client := apiClient()
 		res, err := client.Sync(m.ExtensionID)

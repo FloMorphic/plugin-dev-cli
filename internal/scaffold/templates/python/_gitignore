@@ -1,5 +1,5 @@
 .env.inflow
-.plugin-dev/
+.ipd/
 .venv/
 __pycache__/
 *.pyc

@@ -1,12 +1,12 @@
 # {{.Name}} (Python plugin)
 
-Scaffolded by `plugin-dev`. Speaks inflowv1 via `inflowenger-plugin-sdk`.
+Scaffolded by `ipd`. Speaks inflowv1 via `inflowenger-plugin-sdk`.
 
 ## Setup
 
 ```bash
-plugin-dev register --dir .
-plugin-dev env --dir .
+ipd register --dir .
+ipd env --dir .
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
@@ -16,7 +16,7 @@ python3 -m venv .venv
 ```bash
 .venv/bin/python main.py
 # or:
-plugin-dev run --dir .
+ipd run --dir .
 ```
 
 Sample action: `{{.Action}}`

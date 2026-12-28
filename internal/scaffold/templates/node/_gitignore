@@ -1,4 +1,4 @@
 .env.inflow
-.plugin-dev/
+.ipd/
 node_modules/
 dist/

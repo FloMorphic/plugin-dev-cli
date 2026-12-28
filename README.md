@@ -1,4 +1,4 @@
-# plugin-dev
+# ipd — Inflow Plugin Dev
 
 CLI for Inflowenger / FloMorphic **plugin developers**.
 
@@ -9,20 +9,34 @@ Register a plugin with FloMorphic, get a `.env.inflow`, and either:
 
 ## Install
 
-```bash
-# from this repo
-make build
-./bin/plugin-dev --help
+One-liner (Linux / macOS — downloads the matching binary from the latest GitHub Release):
 
-# or install into GOPATH/bin
-make install
+```bash
+curl -fsSL https://raw.githubusercontent.com/Inflowenger/plugin-dev-cli/main/scripts/install.sh | bash
 ```
 
-Release binaries (linux/darwin/windows × amd64/arm64):
+Pin a version, or choose the install directory:
 
 ```bash
-make release
-# → dist/plugin-dev-<version>-<os>-<arch>[.exe]
+curl -fsSL https://raw.githubusercontent.com/Inflowenger/plugin-dev-cli/main/scripts/install.sh \
+  | VERSION=v0.1.0 INSTALL_DIR=$HOME/bin bash
+```
+
+Direct download (no script):
+
+```bash
+# linux amd64 example — see Releases for all platforms
+curl -fsSL -o ipd \
+  https://github.com/Inflowenger/plugin-dev-cli/releases/latest/download/ipd-linux-amd64
+chmod +x ipd && sudo mv ipd /usr/local/bin/
+```
+
+From source:
+
+```bash
+make build          # → bin/ipd
+make install        # → $(go env GOPATH)/bin
+make release        # → dist/ipd-{os}-{arch} (+ versioned copies)
 ```
 
 ## Quick start (CLI mode — default)
@@ -32,10 +46,10 @@ export FLOMORPHIC_API_URL=http://localhost:8025
 # when AUTH_ENABLED on the API:
 export FLOMORPHIC_API_TOKEN=your-bearer-token
 
-plugin-dev init
+ipd init
 # name / version / author / actions → registers → writes .env.inflow
 
-plugin-dev run
+ipd run
 # wait for a flow to call your action, then type a JSON response
 ```
 
@@ -55,19 +69,19 @@ Other replies: `error <msg>`, `progress <n> <title>`, empty line = echo payload.
 After the plugin is live:
 
 ```bash
-plugin-dev sync   # rebuild FloMorphic palette rows from @actions
+ipd sync   # rebuild FloMorphic palette rows from @actions
 ```
 
 ## Scaffold another SDK
 
 ```bash
-plugin-dev scaffold --sdk go --name my-echo
+ipd scaffold --sdk go --name my-echo
 cd my-echo
-plugin-dev register
-plugin-dev run
+ipd register
+ipd run
 
 # or in one step:
-plugin-dev init --sdk node --name my-node -y
+ipd init --sdk node --name my-node -y
 ```
 
 Supported `--sdk` values: `cli` (default), `go`, `xgo`, `node`, `python`.
@@ -81,17 +95,17 @@ when JSON Forms cannot express the UI — then compile with
 
 ```bash
 # Declarative only (no npm)
-plugin-dev form init --kind jsonforms -y
+ipd form init --kind jsonforms -y
 # optional: empty UI schema
-plugin-dev form init --kind jsonforms --empty-ui -y --force
+ipd form init --kind jsonforms --empty-ui -y --force
 
 # Custom guest (adds package.json deps: ui-compile + plugin-sandbox types)
-plugin-dev form init --kind vue -y
+ipd form init --kind vue -y
 npm install
-plugin-dev form build          # → ui/renderer-vue.js
+ipd form build          # → ui/renderer-vue.js
 
-plugin-dev form init --kind react -y --force
-plugin-dev form init --kind vanilla -y --force
+ipd form init --kind react -y --force
+ipd form init --kind vanilla -y --force
 ```
 
 `ui/WIRE.md` shows how to attach the schema (and renderer bundle) in Go / Node / Python.
@@ -127,7 +141,7 @@ INFRA_URL=host:port
 INFRA_CRED=…   # base64 NATS creds
 ```
 
-Local project state lives in `.plugin-dev.yaml`.
+Local project state lives in `.ipd.yaml`.
 
 ## How registration works
 

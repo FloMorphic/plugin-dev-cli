@@ -17,11 +17,11 @@ var (
 )
 
 var rootCmd = &cobra.Command{
-	Use:           "plugin-dev",
+	Use:           "ipd",
 	Short:         "Scaffold, register, and run Inflowenger / FloMorphic plugins",
 	SilenceUsage:  true,
 	SilenceErrors: true,
-	Long: `plugin-dev helps plugin developers:
+	Long: `ipd (Inflow Plugin Dev) helps plugin developers:
 
   • register a plugin with FloMorphic API and write .env.inflow
   • run an interactive CLI-mode plugin (default) to learn inflowv1
@@ -57,7 +57,7 @@ func init() {
 	rootCmd.AddCommand(envCmd)
 	rootCmd.AddCommand(&cobra.Command{
 		Use:   "version",
-		Short: "Print plugin-dev version",
+		Short: "Print ipd version",
 		Run: func(cmd *cobra.Command, args []string) {
 			fmt.Println(Version)
 		},

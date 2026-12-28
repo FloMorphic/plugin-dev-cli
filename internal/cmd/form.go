@@ -39,7 +39,7 @@ var formInitCmd = &cobra.Command{
 		kindStr := formKind
 		interactive := !formYes && formKind == ""
 		if interactive {
-			fmt.Println("plugin-dev form init — drawer UI for your plugin")
+			fmt.Println("ipd form init — drawer UI for your plugin")
 			fmt.Println()
 			kindStr = prompt.Ask("Kind (jsonforms|vue|react|vanilla)", string(manifest.FormJSONForms))
 		}

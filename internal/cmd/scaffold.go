@@ -22,8 +22,8 @@ var (
 var scaffoldCmd = &cobra.Command{
 	Use:   "scaffold",
 	Short: "Generate a plugin project without calling the API",
-	Long: `Writes SDK template files into a directory and a .plugin-dev.yaml.
-Does not register with FloMorphic — run plugin-dev register afterwards.`,
+	Long: `Writes SDK template files into a directory and a .ipd.yaml.
+Does not register with FloMorphic — run ipd register afterwards.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		sdkStr := scafSDK
 		if sdkStr == "" {
@@ -34,7 +34,7 @@ Does not register with FloMorphic — run plugin-dev register afterwards.`,
 			return err
 		}
 		if sdk == manifest.SDKCLI {
-			return fmt.Errorf("cli mode needs no scaffold — use plugin-dev init --sdk cli")
+			return fmt.Errorf("cli mode needs no scaffold — use ipd init --sdk cli")
 		}
 		if scafName == "" {
 			return fmt.Errorf("--name is required")
@@ -52,7 +52,7 @@ Does not register with FloMorphic — run plugin-dev register afterwards.`,
 		if scafDesc != "" {
 			m.Description = scafDesc
 		} else {
-			m.Description = "Scaffolded by plugin-dev"
+			m.Description = "Scaffolded by ipd"
 		}
 		if len(scafActions) > 0 {
 			m.Actions = scafActions
@@ -75,7 +75,7 @@ Does not register with FloMorphic — run plugin-dev register afterwards.`,
 			return err
 		}
 		fmt.Printf("wrote %s\n", manifest.Path(dir))
-		fmt.Println("Next: plugin-dev register --dir", dir)
+		fmt.Println("Next: ipd register --dir", dir)
 		return nil
 	},
 }

@@ -18,7 +18,7 @@ var envCmd = &cobra.Command{
 			return err
 		}
 		if m.ExtensionID == "" {
-			return fmt.Errorf("no extensionId in manifest — run plugin-dev register first")
+			return fmt.Errorf("no extensionId in manifest — run ipd register first")
 		}
 		client := apiClient()
 		cfg := config.Load(flagAPIURL, flagToken)

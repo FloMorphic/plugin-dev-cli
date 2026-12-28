@@ -28,7 +28,7 @@ var initCmd = &cobra.Command{
 	Long: `Create a plugin project (default SDK: cli), register it with FloMorphic,
 and write .env.inflow so you can run immediately.
 
-CLI mode keeps everything in the current directory — the plugin-dev binary
+CLI mode keeps everything in the current directory — the ipd binary
 itself becomes the live plugin. Other SDKs generate a project folder.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		m := manifest.Default()
@@ -37,7 +37,7 @@ itself becomes the live plugin. Other SDKs generate a project folder.`,
 		interactive := !initYes && initName == ""
 
 		if interactive {
-			fmt.Println("plugin-dev init — create and register a plugin")
+			fmt.Println("ipd init — create and register a plugin")
 			fmt.Println()
 			fmt.Printf("API: %s\n", cfg.APIURL)
 			if cfg.Token == "" {
@@ -71,9 +71,9 @@ itself becomes the live plugin. Other SDKs generate a project folder.`,
 		if initDesc != "" {
 			m.Description = initDesc
 		} else if interactive {
-			m.Description = prompt.Ask("Description", "Scaffolded by plugin-dev")
+			m.Description = prompt.Ask("Description", "Scaffolded by ipd")
 		} else if m.Description == "" {
-			m.Description = "Scaffolded by plugin-dev"
+			m.Description = "Scaffolded by ipd"
 		}
 
 		sdkStr := initSDK
@@ -132,20 +132,20 @@ itself becomes the live plugin. Other SDKs generate a project folder.`,
 		}
 		if doRegister {
 			if err := registerAndWriteEnv(&m, dir); err != nil {
-				return fmt.Errorf("%w\n(manifest saved — fix API access and run: plugin-dev register --dir %s)", err, dir)
+				return fmt.Errorf("%w\n(manifest saved — fix API access and run: ipd register --dir %s)", err, dir)
 			}
 		} else {
-			fmt.Println("skipped register — run: plugin-dev register --dir", dir)
+			fmt.Println("skipped register — run: ipd register --dir", dir)
 		}
 
 		fmt.Println()
 		fmt.Println("Next:")
 		if sdk == manifest.SDKCLI {
-			fmt.Printf("  cd %s && plugin-dev run\n", dir)
+			fmt.Printf("  cd %s && ipd run\n", dir)
 		} else {
-			fmt.Printf("  cd %s && plugin-dev run\n", dir)
+			fmt.Printf("  cd %s && ipd run\n", dir)
 		}
-		fmt.Println("  After the plugin is live: plugin-dev sync")
+		fmt.Println("  After the plugin is live: ipd sync")
 		return nil
 	},
 }

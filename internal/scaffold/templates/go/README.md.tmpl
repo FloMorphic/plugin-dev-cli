@@ -1,15 +1,15 @@
 # {{.Name}} (Go plugin)
 
-Scaffolded by `plugin-dev`. Speaks inflowv1 via `go-plugin-sdk`.
+Scaffolded by `ipd`. Speaks inflowv1 via `go-plugin-sdk`.
 
 ## Setup
 
 ```bash
 # if you have not registered yet:
-plugin-dev register --dir .
+ipd register --dir .
 
 # fetch / refresh credentials
-plugin-dev env --dir .
+ipd env --dir .
 ```
 
 ## Run
@@ -18,7 +18,7 @@ plugin-dev env --dir .
 go mod tidy
 go run .
 # or:
-plugin-dev run --dir .
+ipd run --dir .
 ```
 
 Sample action: `{{.Action}}`

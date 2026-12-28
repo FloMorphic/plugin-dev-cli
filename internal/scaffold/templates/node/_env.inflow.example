@@ -1,4 +1,4 @@
-# Filled by `plugin-dev register` / `plugin-dev env`.
+# Filled by `ipd register` / `ipd env`.
 # Never commit .env.inflow — it holds credentials.
 
 PLUGIN_ID=

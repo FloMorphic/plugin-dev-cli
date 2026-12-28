@@ -35,7 +35,7 @@ func StartCommand(sdk manifest.SDK, dir string) (name string, args []string, err
 		}
 		return "python3", []string{"main.py"}, nil
 	case manifest.SDKCLI:
-		return "", nil, fmt.Errorf("cli mode runs inside plugin-dev — use plugin-dev run")
+		return "", nil, fmt.Errorf("cli mode runs inside ipd — use ipd run")
 	default:
 		return "", nil, fmt.Errorf("unsupported sdk %q", sdk)
 	}

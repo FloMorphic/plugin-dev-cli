@@ -126,7 +126,7 @@ func Init(opts Options, m *manifest.Manifest) error {
 	default:
 		fmt.Println("Next:")
 		fmt.Println("  npm install")
-		fmt.Println("  plugin-dev form build")
+		fmt.Println("  ipd form build")
 		fmt.Println("  embed ui/renderer-*.js (see ui/WIRE.md)")
 	}
 	return nil
@@ -142,7 +142,7 @@ func Build(dir string) error {
 		uiDir = filepath.Join(dir, m.Form.UIDir)
 	}
 	if _, err := os.Stat(uiDir); err != nil {
-		return fmt.Errorf("no ui/ directory — run plugin-dev form init first")
+		return fmt.Errorf("no ui/ directory — run ipd form init first")
 	}
 
 	relUI := filepath.Base(uiDir)
@@ -287,7 +287,7 @@ form := formkit.New("%s").Add(
 p.AddAction(sdkv1.Action{Method: "%s", Form: form, RequestHandler: handler})
 `+"```"+`
 
-Build the bundle first: `+"`plugin-dev form build`"+` → `+"`ui/renderer-vue.js`"+`.
+Build the bundle first: `+"`ipd form build`"+` → `+"`ui/renderer-vue.js`"+`.
 `, action, action)
 	case manifest.FormReact:
 		return base + fmt.Sprintf(`
@@ -305,7 +305,7 @@ form := formkit.New("%s").Add(
 p.AddAction(sdkv1.Action{Method: "%s", Form: form, RequestHandler: handler})
 `+"```"+`
 
-Build: `+"`plugin-dev form build`"+` → `+"`ui/renderer-react.js`"+`.
+Build: `+"`ipd form build`"+` → `+"`ui/renderer-react.js`"+`.
 `, action, action)
 	default: // vanilla
 		return base + fmt.Sprintf(`
@@ -323,7 +323,7 @@ form := formkit.New("%s").Add(
 p.AddAction(sdkv1.Action{Method: "%s", Form: form, RequestHandler: handler})
 `+"```"+`
 
-Build: `+"`plugin-dev form build`"+` → `+"`ui/renderer-vanilla.js`"+`.
+Build: `+"`ipd form build`"+` → `+"`ui/renderer-vanilla.js`"+`.
 `, action, action)
 	}
 }
@@ -365,7 +365,7 @@ const form = formkit.form("%s")
 p.addAction({ method: "%s", form, requestHandler: async (job) => { /* ... */ } });
 `+"```"+`
 
-Run `+"`plugin-dev form build`"+` before starting the plugin.
+Run `+"`ipd form build`"+` before starting the plugin.
 `, action, file, fw, action)
 }
 
@@ -402,7 +402,7 @@ form = (
 )
 `+"```"+`
 
-Run `+"`plugin-dev form build`"+` first.
+Run `+"`ipd form build`"+` first.
 `, action, file, fw)
 }
 

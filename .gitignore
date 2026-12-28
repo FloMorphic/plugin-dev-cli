@@ -1,6 +1,10 @@
 bin/
 dist/
 .env.inflow
+.ipd/
 .plugin-dev/
 *.exe
 .DS_Store
+plugv1/
+inflowv1
+**/node_modules/

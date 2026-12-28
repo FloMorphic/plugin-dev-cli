@@ -19,11 +19,11 @@ var (
 var runCmd = &cobra.Command{
 	Use:   "run",
 	Short: "Run the plugin (CLI interactive mode or SDK process)",
-	Long: `For sdk=cli, the plugin-dev binary itself connects to Infra and lets you
+	Long: `For sdk=cli, the ipd binary itself connects to Infra and lets you
 respond to incoming actions in the terminal.
 
 For go/xgo/node/python, spawns the scaffolded process in --dir.
-Use --detach to background it (pid stored under .plugin-dev/pid).`,
+Use --detach to background it (pid stored under .ipd/pid).`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		dir := resolveDir("")
 		m, err := loadManifest(dir)
