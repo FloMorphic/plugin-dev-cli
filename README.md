@@ -88,27 +88,31 @@ Supported `--sdk` values: `cli` (default), `go`, `xgo`, `node`, `python`.
 
 ## Form UI (JSON Forms / Vue / React / vanilla)
 
-Drawer UIs follow the inflow-js `@form` contract: always ship **JSON Schema** +
-**UI Schema** (UI Schema may be `{}`). Add a Vue/React/vanilla **renderer** only
-when JSON Forms cannot express the UI — then compile with
-[`@inflowenger/ui-compile`](https://www.npmjs.com/package/@inflowenger/ui-compile).
+**Kind is per action.** `echo` can be Vue while `ping` is plain JSON Forms —
+each lives under `ui/<action>/` and is recorded separately in `.ipd.yaml`.
+
+Always ship **JSON Schema** + **UI Schema** (UI Schema may be `{}`). Add a
+Vue/React/vanilla **renderer** only when JSON Forms cannot express the UI — then
+compile with [`@inflowenger/ui-compile`](https://www.npmjs.com/package/@inflowenger/ui-compile).
 
 ```bash
-# Declarative only (no npm)
-ipd form init --kind jsonforms -y
-# optional: empty UI schema
-ipd form init --kind jsonforms --empty-ui -y --force
-
-# Custom guest (adds package.json deps: ui-compile + plugin-sandbox types)
-ipd form init --kind vue -y
+# Action echo → Vue guest
+ipd form init --kind vue --action echo -y
 npm install
-ipd form build          # → ui/renderer-vue.js
+ipd form build                    # → ui/echo/renderer-vue.js
 
-ipd form init --kind react -y --force
-ipd form init --kind vanilla -y --force
+# Action ping → declarative JSON Forms (no build)
+ipd form init --kind jsonforms --action ping -y
+# → ui/ping/schema.json + ui-schema.json
+
+# Action other → React
+ipd form init --kind react --action other -y
+ipd form build                    # → ui/other/renderer-react.js
+
+ipd form list                     # action → kind → path
 ```
 
-`ui/WIRE.md` shows how to attach the schema (and renderer bundle) in Go / Node / Python.
+Each action’s `ui/<action>/WIRE.md` shows how to attach that form in Go / Node / Python.
 
 ## Commands
 
@@ -117,8 +121,9 @@ ipd form init --kind vanilla -y --force
 | `init` | Wizard: scaffold + register + `.env.inflow` |
 | `register` | Register / update + write `.env.inflow` |
 | `scaffold` | Generate project files only |
-| `form init` | Scaffold `ui/` (jsonforms \| vue \| react \| vanilla) |
-| `form build` | Compile guests via `@inflowenger/ui-compile` |
+| `form init` | Scaffold `ui/<action>/` — kind is per-action |
+| `form build` | Compile every action’s Vue/React/vanilla guest |
+| `form list` | Show action → kind → path |
 | `run` | Foreground CLI mode or SDK process (`--detach`, `--sync`) |
 | `stop` | Stop a detached process |
 | `sync` | `POST /extension/id/:id/sync` |

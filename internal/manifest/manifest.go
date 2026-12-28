@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -47,9 +48,15 @@ const (
 )
 
 func ParseFormKind(s string) (FormKind, error) {
-	switch FormKind(s) {
-	case FormJSONForms, FormVue, FormReact, FormVanilla:
-		return FormKind(s), nil
+	switch strings.ToLower(strings.TrimSpace(s)) {
+	case "jsonforms", "jsonform", "json-forms", "json_forms", "json-schema":
+		return FormJSONForms, nil
+	case "vue":
+		return FormVue, nil
+	case "react":
+		return FormReact, nil
+	case "vanilla":
+		return FormVanilla, nil
 	default:
 		return "", fmt.Errorf("unknown form kind %q (want jsonforms|vue|react|vanilla)", s)
 	}
@@ -67,16 +74,21 @@ type Manifest struct {
 	PluginID    string   `yaml:"pluginId,omitempty"`
 	APIURL      string   `yaml:"apiUrl,omitempty"`
 	Dir         string   `yaml:"dir,omitempty"`
-	// Form describes the drawer UI scaffold under ui/.
+	// Forms are per-action drawer UIs under ui/<action>/.
+	Forms []FormSpec `yaml:"forms,omitempty"`
+	// Form is the legacy single-form field; migrated into Forms on load/save.
 	Form *FormSpec `yaml:"form,omitempty"`
 }
 
-// FormSpec is the UI half of a plugin project.
+// FormSpec is one action's drawer UI scaffold.
 type FormSpec struct {
 	Kind     FormKind `yaml:"kind"`
 	Action   string   `yaml:"action,omitempty"`
 	EmptyUI  bool     `yaml:"emptyUi,omitempty"`
-	UIDir    string   `yaml:"uiDir,omitempty"` // default "ui"
+	// Path is relative to the project root, e.g. "ui/echo" or legacy "ui".
+	Path string `yaml:"path,omitempty"`
+	// UIDir is the forms root (default "ui"). Kept for older manifests.
+	UIDir string `yaml:"uiDir,omitempty"`
 }
 
 func Default() Manifest {
@@ -141,7 +153,51 @@ func Load(dir string) (*Manifest, error) {
 	if m.Version == "" {
 		m.Version = "v0.0.1"
 	}
+	m.normalizeForms()
 	return &m, nil
+}
+
+// normalizeForms folds the legacy single Form into Forms.
+func (m *Manifest) normalizeForms() {
+	if m.Form != nil {
+		found := false
+		for _, f := range m.Forms {
+			if f.Action == m.Form.Action && f.Action != "" {
+				found = true
+				break
+			}
+		}
+		if !found {
+			m.Forms = append([]FormSpec{*m.Form}, m.Forms...)
+		}
+		m.Form = nil
+	}
+}
+
+// UpsertForm replaces or appends a form entry by action name.
+func (m *Manifest) UpsertForm(spec FormSpec) {
+	m.normalizeForms()
+	for i, f := range m.Forms {
+		if f.Action == spec.Action {
+			m.Forms[i] = spec
+			return
+		}
+	}
+	m.Forms = append(m.Forms, spec)
+}
+
+// EnsureAction adds action to the Actions list when missing.
+func (m *Manifest) EnsureAction(action string) {
+	action = strings.TrimSpace(action)
+	if action == "" {
+		return
+	}
+	for _, a := range m.Actions {
+		if a == action {
+			return
+		}
+	}
+	m.Actions = append(m.Actions, action)
 }
 
 func LoadOrDefault(dir string) *Manifest {
@@ -160,6 +216,7 @@ func (m *Manifest) Save(dir string) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
+	m.normalizeForms()
 	b, err := yaml.Marshal(m)
 	if err != nil {
 		return err
