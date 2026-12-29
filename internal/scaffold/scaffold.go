@@ -10,6 +10,7 @@ import (
 	"text/template"
 
 	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/xgomod"
 )
 
 //go:embed all:templates
@@ -25,6 +26,10 @@ type Data struct {
 	Action      string
 	Actions     []string
 	Description string
+
+	XGoSDKVersion string
+	InTreeSDK     bool
+	InTreeRelPath string
 }
 
 // Generate writes an SDK project into dir.
@@ -49,8 +54,23 @@ func Generate(sdk manifest.SDK, dir string, m *manifest.Manifest) error {
 		Actions:     m.Actions,
 		Description: m.Description,
 	}
+	if sdk == manifest.SDKXGo {
+		data.XGoSDKVersion = xgomod.DefaultVersion
+		if root, rel, ok := xgomod.FindSDKRoot(dir); ok && rel != "." {
+			data.InTreeSDK = true
+			data.InTreeRelPath = rel
+			_ = root
+		}
+	}
 
-	return WriteTemplates(filepath.Join("templates", string(sdk)), dir, data)
+	if err := WriteTemplates(filepath.Join("templates", string(sdk)), dir, data); err != nil {
+		return err
+	}
+	if sdk == manifest.SDKXGo && data.InTreeSDK {
+		_ = os.Remove(filepath.Join(dir, "go.mod"))
+		_ = os.Remove(filepath.Join(dir, "tools.go"))
+	}
+	return nil
 }
 
 // WriteTemplates copies an embedded templates/<root> tree into outDir.

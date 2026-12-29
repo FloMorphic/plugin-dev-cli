@@ -9,57 +9,62 @@ import (
 	"strings"
 
 	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
+	"github.com/FloMorphic/plugin-dev-cli/internal/xgomod"
 )
 
-// StartCommand returns the argv to run a scaffolded plugin in dir.
-func StartCommand(sdk manifest.SDK, dir string) (name string, args []string, err error) {
+// StartCommand returns the argv and working directory to run a scaffolded plugin.
+func StartCommand(sdk manifest.SDK, dir string) (name string, args []string, workDir string, err error) {
+	workDir = dir
 	switch sdk {
 	case manifest.SDKGo:
-		return "go", []string{"run", "."}, nil
+		return "go", []string{"run", "."}, dir, nil
 	case manifest.SDKXGo:
-		return "xgo", []string{"run", "."}, nil
+		if root, rel, ok := xgomod.FindSDKRoot(dir); ok && rel != "." {
+			return "xgo", []string{"run", "./" + rel}, root, nil
+		}
+		return "xgo", []string{"run", "."}, dir, nil
 	case manifest.SDKNode:
 		if _, e := os.Stat(filepath.Join(dir, "package.json")); e == nil {
-			return "npm", []string{"start"}, nil
+			return "npm", []string{"start"}, dir, nil
 		}
-		return "npx", []string{"tsx", "src/main.ts"}, nil
+		return "npx", []string{"tsx", "src/main.ts"}, dir, nil
 	case manifest.SDKPython:
 		venv := filepath.Join(dir, ".venv", "bin", "python")
 		if _, e := os.Stat(venv); e == nil {
-			return venv, []string{"main.py"}, nil
+			return venv, []string{"main.py"}, dir, nil
 		}
 		// Windows venv layout
 		venvWin := filepath.Join(dir, ".venv", "Scripts", "python.exe")
 		if _, e := os.Stat(venvWin); e == nil {
-			return venvWin, []string{"main.py"}, nil
+			return venvWin, []string{"main.py"}, dir, nil
 		}
-		return "python3", []string{"main.py"}, nil
+		return "python3", []string{"main.py"}, dir, nil
 	case manifest.SDKCLI:
-		return "", nil, fmt.Errorf("cli mode runs inside ipd — use ipd run")
+		return "", nil, "", fmt.Errorf("cli mode runs inside ipd — use ipd run")
 	default:
-		return "", nil, fmt.Errorf("unsupported sdk %q", sdk)
+		return "", nil, "", fmt.Errorf("unsupported sdk %q", sdk)
 	}
 }
 
 // RunForeground starts the SDK process attached to this terminal.
 func RunForeground(sdk manifest.SDK, dir string) error {
-	name, args, err := StartCommand(sdk, dir)
+	name, args, workDir, err := StartCommand(sdk, dir)
 	if err != nil {
 		return err
 	}
 	cmd := exec.Command(name, args...)
-	cmd.Dir = dir
+	cmd.Dir = workDir
 	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	cmd.Env = os.Environ()
-	fmt.Printf("running: %s %s (in %s)\n", name, strings.Join(args, " "), dir)
+	fmt.Printf("running: %s %s (in %s)\n", name, strings.Join(args, " "), workDir)
 	return cmd.Run()
 }
 
 // RunDetached starts the process in the background and writes a pid file.
 func RunDetached(sdk manifest.SDK, dir string) (int, error) {
-	name, args, err := StartCommand(sdk, dir)
+	name, args, workDir, err := StartCommand(sdk, dir)
 	if err != nil {
 		return 0, err
 	}
@@ -73,7 +78,7 @@ func RunDetached(sdk manifest.SDK, dir string) (int, error) {
 	}
 
 	cmd := exec.Command(name, args...)
-	cmd.Dir = dir
+	cmd.Dir = workDir
 	cmd.Stdout = logFile
 	cmd.Stderr = logFile
 	cmd.Env = os.Environ()
