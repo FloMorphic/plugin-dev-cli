@@ -1,6 +1,6 @@
 # {{.Name}} (XGo plugin)
 
-Scaffolded by `ipd`. Uses `xgosdk` on top of `go-plugin-sdk`.
+Scaffolded by `ipd`. Uses [`xgosdk`](https://github.com/Inflowenger/xgo-plugin-sdk) on top of [`go-plugin-sdk`](https://github.com/Inflowenger/go-plugin-sdk).
 
 Import path: `github.com/inflowenger/xgo-plugin-sdk/xgosdk`.
 
@@ -9,27 +9,8 @@ Import path: `github.com/inflowenger/xgo-plugin-sdk/xgosdk`.
 ```bash
 ipd register --dir .
 ipd env --dir .
-```
-
-{{if .InTreeSDK -}}
-This folder lives inside an **xgo-plugin-sdk** checkout (no nested `go.mod`). SDK code is the parent module; upgrade by pulling that repo.
-
-## Run
-
-```bash
-ipd run --dir .
-# from the SDK repo root:
-xgo run ./{{.InTreeRelPath}}
-```
-{{else -}}
-Ship as its own module once:
-
-```bash
-go mod init {{.Module}}
 go mod tidy
 ```
-
-(`tools.go` gives `go mod tidy` the same imports as `main.xgo`.)
 
 ## Run
 
@@ -38,6 +19,5 @@ xgo run .
 # or:
 ipd run --dir .
 ```
-{{end}}
 
 Sample action: `{{.Action}}`

@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"text/template"
 
 	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
-	"github.com/FloMorphic/plugin-dev-cli/internal/xgomod"
 )
 
 //go:embed all:templates
@@ -26,9 +26,6 @@ type Data struct {
 	Action      string
 	Actions     []string
 	Description string
-
-	InTreeSDK     bool
-	InTreeRelPath string
 }
 
 // Generate writes an SDK project into dir.
@@ -53,19 +50,19 @@ func Generate(sdk manifest.SDK, dir string, m *manifest.Manifest) error {
 		Actions:     m.Actions,
 		Description: m.Description,
 	}
-	if sdk == manifest.SDKXGo {
-		if root, rel, ok := xgomod.FindSDKRoot(dir); ok && rel != "." {
-			data.InTreeSDK = true
-			data.InTreeRelPath = rel
-			_ = root
-		}
-	}
 
 	if err := WriteTemplates(filepath.Join("templates", string(sdk)), dir, data); err != nil {
 		return err
 	}
-	if sdk == manifest.SDKXGo && data.InTreeSDK {
-		_ = os.Remove(filepath.Join(dir, "tools.go"))
+	if sdk == manifest.SDKXGo {
+		cmd := exec.Command("go", "get",
+			"github.com/Inflowenger/go-plugin-sdk@v0.2.9",
+			"github.com/inflowenger/xgo-plugin-sdk@v0.1.1",
+		)
+		cmd.Dir = dir
+		if out, err := cmd.CombinedOutput(); err != nil {
+			return fmt.Errorf("go get xgo deps in %s: %w\n%s", dir, err, strings.TrimSpace(string(out)))
+		}
 	}
 	return nil
 }

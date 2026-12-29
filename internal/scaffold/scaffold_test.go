@@ -30,6 +30,28 @@ func TestGenerateGo(t *testing.T) {
 	}
 }
 
+func TestGenerateXGo(t *testing.T) {
+	dir := t.TempDir()
+	m := manifest.Default()
+	m.Name = "hello-xgo"
+	m.Author = "tester"
+	m.SDK = manifest.SDKXGo
+	m.Actions = []string{"echo"}
+
+	if err := Generate(manifest.SDKXGo, dir, &m); err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{"main.xgo", "go.mod", ".gitignore", ".env.inflow.example", "README.md"} {
+		if _, err := os.Stat(filepath.Join(dir, f)); err != nil {
+			t.Fatalf("missing %s: %v", f, err)
+		}
+	}
+	sum, _ := os.ReadFile(filepath.Join(dir, "go.sum"))
+	if !contains(string(sum), "github.com/inflowenger/xgo-plugin-sdk") {
+		t.Fatalf("xgo sdk missing from go.sum: %s", sum)
+	}
+}
+
 func TestGenerateCLINoop(t *testing.T) {
 	dir := t.TempDir()
 	m := manifest.Default()

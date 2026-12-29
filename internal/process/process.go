@@ -9,7 +9,6 @@ import (
 	"strings"
 
 	"github.com/FloMorphic/plugin-dev-cli/internal/manifest"
-	"github.com/FloMorphic/plugin-dev-cli/internal/xgomod"
 )
 
 // StartCommand returns the argv and working directory to run a scaffolded plugin.
@@ -19,9 +18,6 @@ func StartCommand(sdk manifest.SDK, dir string) (name string, args []string, wor
 	case manifest.SDKGo:
 		return "go", []string{"run", "."}, dir, nil
 	case manifest.SDKXGo:
-		if root, rel, ok := xgomod.FindSDKRoot(dir); ok && rel != "." {
-			return "xgo", []string{"run", "./" + rel}, root, nil
-		}
 		return "xgo", []string{"run", "."}, dir, nil
 	case manifest.SDKNode:
 		if _, e := os.Stat(filepath.Join(dir, "package.json")); e == nil {

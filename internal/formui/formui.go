@@ -387,7 +387,7 @@ func writeWireSnippet(formAbs, formRel string, sdk manifest.SDK, kind manifest.F
 func goWire(kind manifest.FormKind, action, formRel string) string {
 	schema := filepath.ToSlash(filepath.Join(formRel, "schema.json"))
 	ui := filepath.ToSlash(filepath.Join(formRel, "ui-schema.json"))
-	base := fmt.Sprintf(`# Wiring this form (Go / CLI / XGo) — action %q
+	base := fmt.Sprintf(`# Wiring this form (Go / XGo / CLI) — action %q
 
 Schema files:
 - `+"`%s`"+` → FormBuilder.Jsonschema
