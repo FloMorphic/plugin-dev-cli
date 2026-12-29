@@ -10,7 +10,7 @@ ipd env --dir .
 go mod tidy
 ```
 
-Point `go.mod` at a reachable `github.com/Inflowenger/xgo` module (or a local replace).
+`xgosdk` is module `github.com/Inflowenger/xgo` (import `github.com/Inflowenger/xgo/xgosdk`), published from [xgo-plugin-sdk](https://github.com/Inflowenger/xgo-plugin-sdk). The scaffolded `go.mod` uses a `replace` to that repo; run `go mod tidy` to resolve a pseudo-version, or point the replace at a local clone.
 
 ## Run
 
