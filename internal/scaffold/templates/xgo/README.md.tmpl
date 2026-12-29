@@ -22,11 +22,14 @@ ipd run --dir .
 xgo run ./{{.InTreeRelPath}}
 ```
 {{else -}}
+Ship as its own module once:
+
 ```bash
-go get github.com/inflowenger/xgo-plugin-sdk@latest
+go mod init {{.Module}}
+go mod tidy
 ```
 
-Pinned in `go.mod`: `github.com/inflowenger/xgo-plugin-sdk` **{{.XGoSDKVersion}}**. Bump with `go get github.com/inflowenger/xgo-plugin-sdk@latest` when we release a new SDK tag.
+(`tools.go` gives `go mod tidy` the same imports as `main.xgo`.)
 
 ## Run
 

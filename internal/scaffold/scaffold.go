@@ -27,7 +27,6 @@ type Data struct {
 	Actions     []string
 	Description string
 
-	XGoSDKVersion string
 	InTreeSDK     bool
 	InTreeRelPath string
 }
@@ -55,7 +54,6 @@ func Generate(sdk manifest.SDK, dir string, m *manifest.Manifest) error {
 		Description: m.Description,
 	}
 	if sdk == manifest.SDKXGo {
-		data.XGoSDKVersion = xgomod.DefaultVersion
 		if root, rel, ok := xgomod.FindSDKRoot(dir); ok && rel != "." {
 			data.InTreeSDK = true
 			data.InTreeRelPath = rel
@@ -67,7 +65,6 @@ func Generate(sdk manifest.SDK, dir string, m *manifest.Manifest) error {
 		return err
 	}
 	if sdk == manifest.SDKXGo && data.InTreeSDK {
-		_ = os.Remove(filepath.Join(dir, "go.mod"))
 		_ = os.Remove(filepath.Join(dir, "tools.go"))
 	}
 	return nil
