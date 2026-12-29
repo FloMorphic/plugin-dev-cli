@@ -57,7 +57,7 @@ func Generate(sdk manifest.SDK, dir string, m *manifest.Manifest) error {
 	if sdk == manifest.SDKXGo {
 		cmd := exec.Command("go", "get",
 			"github.com/Inflowenger/go-plugin-sdk@v0.2.9",
-			"github.com/inflowenger/xgo-plugin-sdk@v0.1.1",
+			"github.com/inflowenger/xgo-plugin-sdk@v0.1.3",
 		)
 		cmd.Dir = dir
 		if out, err := cmd.CombinedOutput(); err != nil {
